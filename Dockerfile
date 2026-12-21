@@ -55,7 +55,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go -C tools/tofu-provider build -mod=readonly -trimpath \
     -ldflags="-s -w" -o /mirror/registry.opentofu.org/course/lab/0.1.0/linux_${TARGETARCH}/terraform-provider-lab_v0.1.0 .
 
-FROM ghcr.io/opentofu/opentofu:1.13.11-minimal@sha256:e7cb7de7e0da44750e7023987ce7a9792c32965a538d21427dce33015fdb607e AS tofu-cli
+FROM ghcr.io/opentofu/opentofu:1.13.12-minimal@sha256:7fdf6e0597409a68306ea86a5d7866c38b63331007f75d44d5b50325790cf0a3 AS tofu-cli
 
 FROM python:3.15-slim-bookworm AS lab
 # hadolint ignore=DL3008
